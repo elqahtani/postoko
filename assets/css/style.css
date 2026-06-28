@@ -1,0 +1,94 @@
+:root {
+    --sidebar-bg: #1f2d3d;
+    --sidebar-hover: #2c3e50;
+    --primary: #2563eb;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar .brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.sidebar .nav-link {
+    color: #c8d0d8;
+    border-radius: .4rem;
+    margin-bottom: 2px;
+}
+
+.sidebar .nav-link:hover {
+    background: var(--sidebar-hover);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.sidebar .nav-link i {
+    margin-right: .5rem;
+}
+
+/* ---------- Content ---------- */
+.content {
+    min-height: 100vh;
+}
+
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid #e3e6ea;
+}
+
+/* ---------- Cards & tables ---------- */
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+    border-radius: .6rem;
+}
+
+.stat-card .stat-icon {
+    font-size: 2rem;
+    opacity: .85;
+}
+
+.table thead th {
+    background: #f1f3f6;
+}
+
+/* ---------- Login ---------- */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1f2d3d, #2563eb);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    border-radius: .8rem;
+}
+
+/* ---------- Receipt / nota ---------- */
+@media print {
+    .sidebar, .topbar, .no-print { display: none !important; }
+    .content { width: 100%; }
+}

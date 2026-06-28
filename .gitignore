@@ -1,0 +1,12 @@
+# Jangan unggah konfigurasi rahasia / file lokal
+config/db.local.php
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Catatan: setup.php sebaiknya dihapus setelah dipakai (bukan di-ignore),
+# agar pembaca repo tahu cara membuat akun admin.

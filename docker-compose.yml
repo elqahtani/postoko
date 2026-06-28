@@ -1,0 +1,47 @@
+# =====================================================================
+#  Menjalankan aplikasi POS Toko tanpa install XAMPP.
+#  Jalankan:  docker compose up -d
+#  Lalu buka: http://localhost:8080/setup.php  (sekali)  ->  http://localhost:8080/
+#  Hentikan:  docker compose down       (data DB tetap tersimpan di volume)
+# =====================================================================
+services:
+  web:
+    image: php:8.2-apache
+    container_name: pos_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      bash -c "docker-php-ext-install pdo pdo_mysql > /dev/null 2>&1 &&
+               apache2-foreground"
+    environment:
+      # Dipakai config/db.php saat berjalan di Docker (lihat config/db.php)
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: pos_toko
+      DB_USER: root
+      DB_PASS: secret
+
+  db:
+    image: mysql:8.0
+    container_name: pos_db
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: pos_toko
+    ports:
+      - "3307:3306"          # akses dari host (opsional) via localhost:3307
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
